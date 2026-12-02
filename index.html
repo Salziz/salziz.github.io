@@ -75,7 +75,7 @@ body::before {
   background: var(--accent-soft); color: var(--accent);
   display: grid; place-items: center;
   font-family: var(--serif); font-size: 3rem; font-weight: 700;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line); object-fit: cover;
 }
 .author h1 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.2; margin: 4px 0 0; }
 .tagline { color: var(--muted); font-size: 0.95rem; margin: 0; }
@@ -155,8 +155,7 @@ footer .wrap { display: block; padding-block: 24px; font-size: 0.85rem; color: v
 
 <div class="wrap">
   <aside class="author" aria-label="Profile">
-    <!-- Replace with <img class="avatar" src="images/profile.jpg" alt="Salim Abdulaziz"> once you add a photo -->
-    <div class="avatar" aria-hidden="true">SA</div>
+    <img class="avatar" src="images/profile.jpg" alt="Salim Abdulaziz" width="148" height="148">
     <div>
       <h1>Salim Abdulaziz</h1>
       <p class="tagline">Mechatronics engineer building edge AI, embedded systems and mobile apps.</p>
@@ -270,6 +269,7 @@ footer .wrap { display: block; padding-block: 24px; font-size: 0.85rem; color: v
       <div class="entry">
         <div class="entry-head"><h3>BEng Mechatronics Engineering</h3><span class="when">2021 – 2026</span></div>
         <div class="where">Air Force Institute of Technology (AFIT), Kaduna, Nigeria</div>
+        <!-- CGPA: replace [X.XX] below with your CGPA, then delete the <span class="fill"> wrapper -->
         <p style="margin:0">Second Class Upper · CGPA <span class="fill">[X.XX] / 5.00</span></p>
         <p style="margin:0">Relevant coursework: control systems, robotics and machine vision; software engineering; Python object-oriented programming; advanced applied mathematics; heat and mass transfer.</p>
         <p style="margin:0">Thesis: <em>Design and Development of a Solar-Powered Border Surveillance Station</em> (2026).</p>
@@ -284,7 +284,7 @@ footer .wrap { display: block; padding-block: 24px; font-size: 0.85rem; color: v
         <p style="margin:0">Taught Scratch, IoT and embedded systems to about 40 children over three days.</p>
       </div>
       <div class="entry">
-        <div class="entry-head"><h3>3rd place, Blacksmith Experience hackathon</h3><span class="when"><span class="fill">[Year]</span></span></div>
+        <div class="entry-head"><h3>3rd place, Blacksmith Experience hackathon</h3><span class="when">Sep 2026</span></div>
       </div>
     </section>
 

@@ -10,5 +10,5 @@ Plain static site, no build step. Works on GitHub Pages as is.
 
 ## Before publishing, fill in
 - CGPA (search for `[X.XX]`)
-- Year of the Blacksmith Experience hackathon (search for `[Year]`)
-- Optional: add a photo as `images/profile.jpg` and swap the `SA` avatar div for the `<img>` line in the comment above it.
+
+
