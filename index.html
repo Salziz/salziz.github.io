@@ -210,6 +210,29 @@ footer .wrap { display: block; padding-block: 24px; font-size: 0.85rem; color: v
         <span class="tag">Raspberry Pi 5 · picamera2 · Python · Flask · DeepFace · SQLite · solar PV</span>
       </article>
 
+      <article class="feature" style="margin-top: 22px;">
+        <div class="entry-head">
+          <h3>Kaizen, an AI tech-stack and cost advisor <span class="status done">Working prototype</span></h3>
+          <span class="when">2026</span>
+        </div>
+        <div class="where">Solo project · Flutter Android app · <a href="https://github.com/Salziz/kaizen">github.com/Salziz/kaizen</a></div>
+        <p style="margin:0">Describe an app by voice or text and Kaizen picks the tools to build it with, shows what they will cost before you write any code, and keeps tracking those costs once you start. An LLM (Groq, gpt-oss-120b) chooses three to six tools from a catalogue of 37 whose plans were checked against each provider's pricing page; the app adds the prices itself, so the model never invents a number.</p>
+        <img src="images/kaizen-screens.jpg" alt="Kaizen screens: an AI-picked shortlist, the stack diagram, and the subscriptions tab" width="951" height="645" loading="lazy" style="width:100%; height:auto; border-radius:6px; border:1px solid var(--line);">
+        <div class="metrics">
+          <div class="metric"><b>37</b><span>tools priced from their real plans</span></div>
+          <div class="metric"><b>180</b><span>automated tests passing</span></div>
+          <div class="metric"><b>3</b><span>usage levels, each switching to the right plan</span></div>
+          <div class="metric"><b>0</b><span>made-up prices: unknown costs read "Unknown"</span></div>
+        </div>
+        <ul style="margin:0; padding-left:20px; display:grid; gap:4px;">
+          <li>Works out per-sale fees (Stripe) from expected sales, and AI model costs from OpenRouter's live price list.</li>
+          <li>Draws the chosen stack as a diagram with costs and exports it as an image; a Subscriptions tab tracks monthly spend, renewals, free-plan limits and price changes.</li>
+          <li>Hosted price catalogue updates installed apps without a new release; falls back to built-in rules with no API key or network.</li>
+          <li>Debugged on a real device: a retired Groq model returning 404s, AI picks silently discarded by over-strict validation, and a disposed-controller crash in a bottom sheet.</li>
+        </ul>
+        <span class="tag">Flutter · Dart · Groq LLM API · OpenRouter API · speech_to_text · SharedPreferences · widget tests</span>
+      </article>
+
       <div style="margin-top: 22px;">
         <div class="entry">
           <div class="entry-head"><h3>Cabin Crew Voice Assistant <span class="status done">Built</span></h3></div>
@@ -224,11 +247,6 @@ footer .wrap { display: block; padding-block: 24px; font-size: 0.85rem; color: v
           <div class="entry-head"><h3>Auralis, a Flutter video editor <span class="status">In progress</span></h3></div>
           <p style="margin:0">A timeline editor with tracks, clips and a preview panel, split into small widgets so a generative UI layer can drive the editing interface.</p>
           <span class="tag">Flutter · FFmpeg</span>
-        </div>
-        <div class="entry">
-          <div class="entry-head"><h3>Kaizen, an AI tech-stack advisor <span class="status">In design</span></h3></div>
-          <p style="margin:0">A chat-based Flutter app that mixes conversation with AI-generated interactive widgets: voice input, tool-recommendation cards, a live cost estimator and a shareable summary.</p>
-          <span class="tag">Flutter · generative UI</span>
         </div>
         <div class="entry">
           <div class="entry-head"><h3>Stream &amp; Sensor Doctor <span class="status">Scoped</span></h3></div>
