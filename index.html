@@ -218,9 +218,13 @@ footer .wrap { display: block; padding-block: 24px; font-size: 0.85rem; color: v
         <div class="where">Solo project · Flutter Android app · <a href="https://github.com/Salziz/kaizen">github.com/Salziz/kaizen</a></div>
         <p style="margin:0">Describe an app by voice or text and Kaizen picks the tools to build it with, shows what they will cost before you write any code, and keeps tracking those costs once you start. An LLM (Groq, gpt-oss-120b) chooses three to six tools from a catalogue of 37 whose plans were checked against each provider's pricing page; the app adds the prices itself, so the model never invents a number.</p>
         <img src="images/kaizen-screens.jpg" alt="Kaizen on a phone: an AI-picked shortlist, the cost estimate, the stack diagram and the subscriptions tab" width="1561" height="700" loading="lazy" style="width:100%; height:auto; border-radius:6px; border:1px solid var(--line);">
+        <figure style="margin:12px 0 0; display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+          <video src="videos/kaizen-demo.mp4" poster="images/kaizen-demo-poster.jpg" controls muted playsinline preload="none" width="216" height="448" style="border-radius:10px; border:1px solid var(--line); background:#0b0c0f; max-width:100%; height:auto;"></video>
+          <figcaption style="flex:1; min-width:200px; font-size:0.95em;">60-second demo on a real phone: one prompt ("an AI chatbot for customer support, under $50 a month"), an AI-picked shortlist, a $3.30/month estimate, the stack diagram, and the tools tracked under Subscriptions.</figcaption>
+        </figure>
         <div class="metrics">
           <div class="metric"><b>37</b><span>tools priced from their real plans</span></div>
-          <div class="metric"><b>180</b><span>automated tests passing</span></div>
+          <div class="metric"><b>186</b><span>automated tests passing</span></div>
           <div class="metric"><b>3</b><span>usage levels, each switching to the right plan</span></div>
           <div class="metric"><b>0</b><span>made-up prices: unknown costs read "Unknown"</span></div>
         </div>
