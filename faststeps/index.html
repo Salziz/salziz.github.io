@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastSteps procurement</title>
+<meta name="claude:search" content="Website for FastSteps, a Nigerian procurement and general supplies company. Visitors read about its services (office equipment, consumables, laboratory supplies, sourcing, general merchandise), see how ordering works, and fill in a request-a-quote form. Clean corporate landing page in royal blue with an illustrated supplies scene.">
+<meta name="description" content="FastSteps is a Nigerian-owned procurement and general supplies company serving businesses, government institutions, NGOs and corporate clients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0b24);--ink:light-dark(#12123a,#e9ebff);--mute:light-dark(#4a4d6e,#a9addb);
+--teal:#1416b0;--deep:light-dark(#1416b0,#0f1070);--mist:light-dark(#eef1ff,#12143a);--line:light-dark(#d9ddf5,#262a5e);
+--acc:#2f7bff;--card:light-dark(#ffffff,#10122f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--acc);color:#fff}
+.hero .btn.p,header .btn.p{background:#fff;color:#1416b0}
+.btn.s{border-color:currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px/1 Lexend,sans-serif;text-decoration:none;color:#fff}
+.logo small{display:block;font:500 13px/1.3 Lexend,sans-serif;opacity:.85}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500}
+nav a:hover{background:rgba(255,255,255,.12)}
+header .btn{min-height:40px;padding:0 16px}
+@media(max-width:820px){nav{display:none}header .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{color:#d2d8ff}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero .btn.s{color:#fff}
+.hero ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.hero li{background:rgba(255,255,255,.1);padding:6px 12px;border-radius:999px;font-size:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.commit{background:var(--mist);border-radius:12px;padding:28px}
+.commit h3{color:var(--teal)}
+:root[data-theme=dark] .commit h3{color:#9fb4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .commit h3{color:#9fb4ff}}
+.vals{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.vals span{border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* services */
+.svc{background:var(--mist)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border-radius:12px;padding:24px;border:1px solid var(--line)}
+.card svg{width:44px;height:44px;margin-bottom:12px}
+.card p{color:var(--mute);margin:0;font-size:15px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;counter-reset:s}
+.step{padding:0 20px 0 0;position:relative}
+.step b{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font:700 18px Lexend,sans-serif;position:relative;z-index:1}
+.step:not(:last-child)::after{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:var(--line)}
+.step h3{margin-top:16px}
+.step p{color:var(--mute);font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.step{padding:0 0 20px 64px}.step b{position:absolute;left:0;top:0}.step h3{margin-top:8px}.step:not(:last-child)::after{left:21px;top:44px;bottom:0;right:auto;width:2px;height:auto}}
+
+/* who */
+.who{background:var(--teal);color:#fff}
+.who .grid .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.who .card p{color:#d2d8ff}
+.src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.src div{background:rgba(0,0,0,.18);border-radius:12px;padding:24px}
+@media(max-width:700px){.src{grid-template-columns:minmax(0,1fr)}}
+
+/* quote */
+.quote .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:var(--mist);padding:clamp(18px,3vw,32px);border-radius:12px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+#msg{grid-column:1/-1;margin:0;font-weight:500}
+#msg .btn{margin:10px 8px 0 0}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:20px 0 0}
+.contact dt{font-weight:600}
+.contact dd{margin:0;color:var(--mute)}
+@media(max-width:820px){.quote .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:#0b0c3a;color:#c3c8f0;padding:32px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="FastSteps home">
+      <svg width="44" height="36" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a17a6"/><stop offset=".55" stop-color="#1b3be0"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs><rect x="22" y="4" width="94" height="92" rx="16" fill="url(#lg)" stroke="#fff" stroke-width="3"/><path d="M104 4 C112 40 84 70 30 86" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M48 72 L4 94 L52 80 Z M44 64 L10 82 L48 70 Z" fill="#fff"/></svg>
+      <span>FASTSTEPS<small>Limited</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#clients">Who we serve</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn p" href="#quote">Request a quote</a>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Reliable procurement and general supplies for Nigerian organisations</h1>
+      <p class="lead">FastSteps sources, buys and delivers the office equipment, consumables and laboratory supplies your organisation runs on, at competitive prices and on time.</p>
+      <div class="acts">
+        <a class="btn p" href="#quote">Request a quote</a>
+        <a class="btn s" href="#services">Our services</a>
+      </div>
+      <ul aria-label="Who we work with"><li>Businesses</li><li>Government institutions</li><li>NGOs</li><li>Corporate clients</li></ul>
+    </div>
+    <svg viewBox="0 0 560 420" role="img" aria-label="Illustration of supplies on a delivery pallet: a printer, a lab flask, cleaning supplies, stationery and boxes">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3ad0"/><stop offset="1" stop-color="#1416b0"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f3f4"/><stop offset="1" stop-color="#bcd0ff"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="560" height="420" rx="18" fill="url(#sky)"/>
+      <circle cx="470" cy="80" r="120" fill="#ffffff" opacity=".05"/>
+      <path d="M40 360 L540 360" stroke="#0d0f80" stroke-width="3"/>
+      <ellipse cx="290" cy="368" rx="230" ry="12" fill="#0b0c66" opacity=".6"/>
+      <!-- pallet -->
+      <rect x="70" y="330" width="440" height="16" rx="3" fill="#c8894f"/>
+      <rect x="70" y="330" width="440" height="5" fill="#e0a56b"/>
+      <rect x="86" y="346" width="40" height="14" fill="#a56d3c"/><rect x="270" y="346" width="40" height="14" fill="#a56d3c"/><rect x="454" y="346" width="40" height="14" fill="#a56d3c"/>
+      <!-- big box left -->
+      <rect x="84" y="200" width="150" height="130" rx="4" fill="#d9a36a"/>
+      <rect x="84" y="200" width="150" height="10" fill="#e8b881"/>
+      <rect x="196" y="200" width="38" height="130" fill="#c38f57"/>
+      <rect x="148" y="200" width="22" height="130" fill="#f1d6b0" opacity=".55"/>
+      <rect x="100" y="262" width="80" height="44" rx="3" fill="#fff"/>
+      <text x="140" y="282" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#10171a">Stationery</text>
+      <text x="140" y="298" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#4a5a5e">A4 paper · pens</text>
+      <!-- printer on top -->
+      <rect x="100" y="150" width="120" height="50" rx="8" fill="#eef2f3"/>
+      <rect x="100" y="182" width="120" height="18" rx="4" fill="#cfd8da"/>
+      <rect x="118" y="136" width="84" height="18" rx="2" fill="#ffffff"/>
+      <rect x="196" y="160" width="12" height="6" rx="2" fill="#2f7bff"/>
+      <rect x="120" y="186" width="80" height="4" rx="2" fill="#8da0a3"/>
+      <text x="160" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#ffffff">Office equipment</text>
+      <!-- lab flask + bottle -->
+      <path d="M284 330 L284 300 Q284 296 288 292 L304 254 L304 226 L326 226 L326 254 L342 292 Q346 296 346 300 L346 330 Z" fill="url(#glass)" stroke="#e8f8f8" stroke-width="2"/>
+      <path d="M288 330 L288 304 L342 304 L342 330 Z" fill="#2f7bff" opacity=".85"/>
+      <rect x="300" y="218" width="30" height="10" rx="3" fill="#e8f8f8"/>
+      <rect x="356" y="262" width="34" height="68" rx="5" fill="#7b4a2b"/>
+      <rect x="361" y="248" width="24" height="16" rx="3" fill="#2b2b2b"/>
+      <rect x="360" y="284" width="26" height="22" rx="2" fill="#fff"/>
+      <text x="335" y="206" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#ffffff">Laboratory supplies</text>
+      <!-- cleaning: spray + carton -->
+      <rect x="410" y="240" width="90" height="90" rx="4" fill="#e0ad74"/>
+      <rect x="470" y="240" width="30" height="90" fill="#c99459"/>
+      <rect x="418" y="272" width="46" height="30" rx="2" fill="#fff"/>
+      <text x="441" y="291" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#10171a">Tissue</text>
+      <path d="M430 240 L430 196 Q430 186 440 186 L452 186 L452 178 L470 178 L478 184 L470 190 L462 190 L462 196 Q470 200 470 210 L470 240 Z" fill="#ffffff"/>
+      <rect x="434" y="204" width="32" height="20" rx="3" fill="#1416b0"/>
+      <text x="455" y="164" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#ffffff">Consumables</text>
+      <!-- tag -->
+      <g transform="translate(372 64) rotate(6)">
+        <rect width="150" height="52" rx="8" fill="#2f7bff"/>
+        <circle cx="16" cy="26" r="5" fill="#1416b0"/>
+        <text x="32" y="22" font-family="Lexend,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Sourced locally</text>
+        <text x="32" y="40" font-family="Lexend,sans-serif" font-size="13" font-weight="700" fill="#ffffff">and internationally</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About FastSteps</h2>
+      <p>FASTSTEPS is a Nigerian-owned procurement and general supplies company committed to providing reliable, efficient and cost-effective procurement solutions to businesses, government institutions, non-governmental organisations (NGOs) and other corporate clients.</p>
+      <p>We specialise in the sourcing, procurement and supply of a wide range of products, including office equipment, office supplies, stationery, consumables, laboratory supplies and general merchandise. Our approach is centred on understanding our clients' needs, identifying suitable products and suppliers, and ensuring timely delivery of quality goods at competitive prices.</p>
+      <p>We understand the importance of dependable supply chains and efficient procurement processes in achieving organisational objectives. Through our supplier networks and sourcing capabilities, we support organisations with both routine and specialised procurement requirements.</p>
+    </div>
+    <div>
+      <div class="commit">
+        <h3>Our commitment</h3>
+        <p>To deliver dependable procurement and supply solutions through quality products, competitive pricing, timely delivery and excellent customer service.</p>
+        <p style="margin:0">Our goal is to build lasting business relationships by serving as a dependable procurement partner, helping organisations streamline their purchasing needs while maintaining value for money.</p>
+        <div class="vals"><span>Product quality</span><span>Competitive pricing</span><span>Transparency</span><span>Professionalism</span><span>Customer satisfaction</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band svc" id="services">
+  <div class="wrap">
+    <h2>Our core services</h2>
+    <p class="lead">One partner for the everyday and the specialised.</p>
+    <div class="grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Send us what you need. We handle the sourcing, pricing and delivery.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Send your request</h3><p>Share your list or specifications through the form below, by email or WhatsApp.</p></div>
+      <div class="step"><b>2</b><h3>We source and quote</h3><p>We identify suitable products and suppliers, locally or internationally, and send you a clear quotation.</p></div>
+      <div class="step"><b>3</b><h3>You approve</h3><p>Confirm the quote, or ask us to adjust items to fit your budget.</p></div>
+      <div class="step"><b>4</b><h3>We deliver</h3><p>Quality goods delivered on schedule, with documentation for your records.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band who" id="clients">
+  <div class="wrap">
+    <h2>Who we serve</h2>
+    <div class="grid">
+      <div class="card"><h3>Businesses</h3><p>Routine office and operational supplies that keep teams running.</p></div>
+      <div class="card"><h3>Government institutions</h3><p>Transparent, well-documented procurement to specification.</p></div>
+      <div class="card"><h3>NGOs</h3><p>Value for money on programme and office requirements.</p></div>
+      <div class="card"><h3>Corporate clients</h3><p>Dependable recurring supply and one-off specialised orders.</p></div>
+    </div>
+    <div class="src">
+      <div><h3>Local sourcing</h3><p style="margin:0;color:#d2d8ff">Our supplier network across Nigeria for fast, competitive supply of everyday items.</p></div>
+      <div><h3>International sourcing</h3><p style="margin:0;color:#d2d8ff">Access to products not readily available locally, sourced to your specifications and budget.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band quote" id="quote">
+  <div class="wrap">
+    <div class="contact" id="contact">
+      <h2>Request a quote</h2>
+      <p class="lead">Tell us what you need and we will come back with a quotation.</p>
+      <dl>
+        <dt>Phone</dt><dd><a href="tel:+2348067881930">+234 806 788 1930</a><br><a href="tel:+2349065725565">+234 906 572 5565</a></dd>
+        <dt>Email</dt><dd><a href="mailto:faststepsltd@gmail.com">faststepsltd@gmail.com</a></dd>
+        <dt>Office</dt><dd>No 7, Better Living Complex, Wuse Zone 5, Abuja</dd>
+      </dl>
+    </div>
+    <form id="qf" novalidate>
+      <label>Full name<input id="q-name" name="name" required autocomplete="name"></label>
+      <label>Organisation<input id="q-org" name="org" autocomplete="organization"></label>
+      <label>Email<input id="q-email" name="email" type="email" autocomplete="email"></label>
+      <label>Phone or WhatsApp<input id="q-phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">Category
+        <select id="q-cat" name="category">
+          <option>Office equipment and supplies</option>
+          <option>General consumables</option>
+          <option>Laboratory supplies</option>
+          <option>Procurement and sourcing (to specification)</option>
+          <option>General merchandise</option>
+          <option>Other / mixed list</option>
+        </select>
+      </label>
+      <label class="full">What do you need?<textarea id="q-items" name="items" required placeholder="Item, quantity and any specifications, one per line"></textarea></label>
+      <label>Delivery location<input id="q-loc" name="location"></label>
+      <label>Needed by<input id="q-date" name="date" type="date"></label>
+      <button class="btn p full" type="submit">Send request</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> FASTSTEPS Limited · RC 8104646 · No 7, Better Living Complex, Wuse Zone 5, Abuja</span>
+    <span><a href="privacy.html">Privacy policy</a> · <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const ic = {
+    office:'<rect x="6" y="14" width="32" height="18" rx="3" fill="#1416b0"/><rect x="12" y="6" width="20" height="10" rx="1" fill="#bcd0ff"/><rect x="12" y="28" width="20" height="10" fill="#fff" stroke="#1416b0" stroke-width="2"/><circle cx="32" cy="20" r="2" fill="#2f7bff"/>',
+    cons:'<path d="M14 40V18q0-6 6-6h2V6h8l4 4-4 2h-2v2q6 2 6 8v18z" fill="#1416b0"/><rect x="17" y="22" width="14" height="10" rx="2" fill="#2f7bff"/>',
+    lab:'<path d="M17 6h10v12l10 18q2 4-2 4H9q-4 0-2-4l10-18z" fill="#bcd0ff" stroke="#1416b0" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 30h22l3 6q1 2-1 2H9q-2 0-1-2z" fill="#2f7bff"/>',
+    src:'<circle cx="22" cy="22" r="16" fill="none" stroke="#1416b0" stroke-width="2.5"/><path d="M6 22h32M22 6q8 8 0 32M22 6q-8 8 0 32" fill="none" stroke="#1416b0" stroke-width="2"/><circle cx="34" cy="10" r="5" fill="#2f7bff"/>',
+    gen:'<path d="M6 14l16-8 16 8v18l-16 8-16-8z" fill="#d9a36a"/><path d="M6 14l16 8 16-8M22 22v18" fill="none" stroke="#8a5a2b" stroke-width="2"/><path d="M14 10l16 8" stroke="#2f7bff" stroke-width="3"/>'
+  };
+  const svc = [
+    ['office','Office equipment and supplies','Computers, printers, office furniture, stationery and other workplace essentials.'],
+    ['cons','General consumables','Cleaning materials, beverages, toiletries and other organisational consumables.'],
+    ['lab','Laboratory supplies','Laboratory equipment, reagents, chemicals, glassware and laboratory consumables.'],
+    ['src','Procurement and sourcing','Local and international sourcing of products based on client specifications.'],
+    ['gen','General merchandise','Supply of various goods and materials required by corporate organisations, NGOs and institutions.']
+  ];
+  document.getElementById('svcGrid').innerHTML = svc.map(([k,t,d]) =>
+    `<div class="card"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const f = document.getElementById('qf'), msg = document.getElementById('msg');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const name = v('q-name'), items = v('q-items'), email = v('q-email'), phone = v('q-phone');
+    if (!name || !items || (!email && !phone)) {
+      msg.textContent = 'Please add your name, what you need, and an email or phone number.';
+      return;
+    }
+    const lines = ['Quote request from ' + name, 'Organisation: ' + v('q-org'), 'Email: ' + email, 'Phone: ' + phone,
+      'Category: ' + v('q-cat'), 'Items:', items, 'Delivery location: ' + v('q-loc'), 'Needed by: ' + v('q-date')];
+    const text = lines.filter(l => !/: $/.test(l)).join('\n');
+    const wa = 'https://wa.me/2348067881930?text=' + encodeURIComponent(text);
+    const em = 'mailto:faststepsltd@gmail.com?subject=' + encodeURIComponent('Quote request: ' + (v('q-org') || name)) + '&body=' + encodeURIComponent(text);
+    msg.innerHTML = 'Your request is ready. Choose how to send it:<br><a class="btn p" id="sendWa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn s" id="sendEm">Send by email</a>';
+    document.getElementById('sendWa').href = wa;
+    document.getElementById('sendEm').href = em;
+  });
+}
+</script>
+</body>
+</html>
